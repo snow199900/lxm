@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LXM — Modern Everyday Clothing</title>
+<meta name="description" content="Modern essentials for everyday wear. Shop knitwear, shirts, trousers, footwear and accessories — cash on delivery across Algeria." />
+<link rel="icon" href="images/favicon.png" />
+<meta property="og:title" content="LXM — Modern Everyday Clothing" />
+<meta property="og:description" content="Modern essentials for everyday wear. Cash on delivery across Algeria." />
+<meta property="og:image" content="images/hero-1.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <button class="nav-icon-btn nav-burger" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-links">
+      <a href="index.html#new">New In</a>
+      <a href="index.html#shop">Shop All</a>
+      <a href="about.html">About</a>
+    </div>
+    <a href="index.html" class="nav-logo">LX<span>M</span></a>
+    <div class="nav-right">
+      <a class="nav-icon-btn" href="about.html#contact" aria-label="Contact">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z" opacity="0"/><path d="M2 6l10 7 10-7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow">Now dropping</p>
+      <h1>The Oversize Tee,<br />built to <span class="mark-pop">wear&nbsp;out.</span></h1>
+      <p>Heavyweight cotton, dropped shoulders, a relaxed everyday fit — one tee, done right. Order online, pay cash on delivery anywhere in Algeria.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn btn-primary">Shop now — 1,800 DA</a>
+        <a href="about.html" class="btn btn-outline">Our story</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="images/tshirt-oversize.jpg" alt="T-SHIRT OVERSIZE" />
+      <div class="hero-badge"><strong>Cash on delivery</strong>58 wilayas covered</div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 id="new">The Drop</h2>
+        <p>One tee. Made to be worn every day.</p>
+      </div>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="values">
+    <h2>Form follows function</h2>
+    <p>We strip away the unnecessary to focus on what matters: cut, fabric, and construction. Made for people who value quality over trends — and a fair price over a fancy label.</p>
+  </div>
+</section>
+
+<section class="section newsletter">
+  <div class="wrap newsletter-box">
+    <h3>Stay in the loop</h3>
+    <p>New arrivals and restocks, straight to your inbox.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset(); alert('Thanks — you are on the list!');">
+      <input type="email" placeholder="Your email address" required />
+      <button class="btn btn-dark" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 LXM. All rights reserved.</p>
+    <div style="display:flex; gap:20px;">
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+      <a href="https://www.facebook.com/lotfi.hann" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
