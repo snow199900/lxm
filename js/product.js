@@ -151,7 +151,7 @@
       submitBtn.textContent = "Sending order…";
 
       try {
-        await sendOrderToTelegram(message);
+        await sendToTelegram(message);
         renderSuccess(name);
       } catch (err) {
         submitBtn.disabled = false;
@@ -162,23 +162,6 @@
         console.error(err);
       }
     });
-  }
-
-  async function sendOrderToTelegram(text) {
-    const { telegramBotToken, telegramChatId } = STORE_CONTACT;
-    if (!telegramBotToken || telegramBotToken.startsWith("PASTE_") ||
-        !telegramChatId || telegramChatId.startsWith("PASTE_")) {
-      throw new Error("Telegram bot is not configured yet — set telegramBotToken and telegramChatId in js/products.js");
-    }
-    const url = `https://api.telegram.org/bot${telegramBotToken}/sendMessage`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: telegramChatId, text })
-    });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.description || "Telegram API error");
-    return data;
   }
 
   function renderSuccess(name) {

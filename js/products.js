@@ -17,21 +17,21 @@ const PRODUCTS = [
 
 /* Shipping price (DA) per wilaya — cash on delivery, Algeria only. */
 const SHIPPING_PRICES = {
-  "01 - Adrar": 1400, "02 - Chlef": 750, "03 - Laghouat": 950, "04 - Oum El Bouaghi": 750,
-  "05 - Batna": 750, "06 - Béjaïa": 750, "07 - Biskra": 950, "08 - Béchar": 1150,
-  "09 - Blida": 500, "10 - Bouira": 600, "11 - Tamanrasset": 1900, "12 - Tébessa": 850,
-  "13 - Tlemcen": 750, "14 - Tiaret": 850, "15 - Tizi Ouzou": 500, "16 - Alger": 380,
-  "17 - Djelfa": 850, "18 - Jijel": 750, "19 - Sétif": 750, "20 - Saïda": 850,
-  "21 - Skikda": 750, "22 - Sidi Bel Abbès": 750, "23 - Annaba": 750, "24 - Guelma": 850,
-  "25 - Constantine": 750, "26 - Médéa": 700, "27 - Mostaganem": 750, "28 - M'Sila": 750,
-  "29 - Mascara": 750, "30 - Ouargla": 1050, "31 - Oran": 750, "32 - El Bayadh": 1150,
-  "33 - Illizi": 1800, "34 - Bordj Bou Arréridj": 750, "35 - Boumerdès": 500, "36 - El Tarf": 850,
-  "37 - Tindouf": 1600, "38 - Tissemsilt": 750, "39 - El Oued": 1050, "40 - Khenchela": 850,
-  "41 - Souk Ahras": 850, "42 - Tipaza": 600, "43 - Mila": 750, "44 - Aïn Defla": 750,
-  "45 - Naâma": 1150, "46 - Aïn Témouchent": 750, "47 - Ghardaïa": 1050, "48 - Relizane": 750,
-  "49 - Timimoun": 1400, "50 - Bordj Badji Mokhtar": 1500, "51 - Ouled Djellal": 950,
-  "52 - Béni Abbès": 1150, "53 - In Salah": 1700, "54 - In Guezzam": 2000,
-  "55 - Touggourt": 1050, "56 - Djanet": 2400, "57 - El M'Ghair": 1050, "58 - El Meniaa": 1150
+  "01 - Adrar": 1500, "02 - Chlef": 800, "03 - Laghouat": 1000, "04 - Oum El Bouaghi": 800,
+  "05 - Batna": 800, "06 - Béjaïa": 700, "07 - Biskra": 1000, "08 - Béchar": 1200,
+  "09 - Blida": 600, "10 - Bouira": 700, "11 - Tamanrasset": 2000, "12 - Tébessa": 900,
+  "13 - Tlemcen": 800, "14 - Tiaret": 900, "15 - Tizi Ouzou": 600, "16 - Alger": 500,
+  "17 - Djelfa": 1000, "18 - Jijel": 800, "19 - Sétif": 800, "20 - Saïda": 900,
+  "21 - Skikda": 800, "22 - Sidi Bel Abbès": 800, "23 - Annaba": 800, "24 - Guelma": 900,
+  "25 - Constantine": 800, "26 - Médéa": 700, "27 - Mostaganem": 800, "28 - M'Sila": 800,
+  "29 - Mascara": 800, "30 - Ouargla": 1100, "31 - Oran": 800, "32 - El Bayadh": 1200,
+  "33 - Illizi": 1900, "34 - Bordj Bou Arréridj": 800, "35 - Boumerdès": 600, "36 - El Tarf": 900,
+  "37 - Tindouf": 1700, "38 - Tissemsilt": 800, "39 - El Oued": 1100, "40 - Khenchela": 900,
+  "41 - Souk Ahras": 900, "42 - Tipaza": 600, "43 - Mila": 800, "44 - Aïn Defla": 800,
+  "45 - Naâma": 1200, "46 - Aïn Témouchent": 800, "47 - Ghardaïa": 1100, "48 - Relizane": 800,
+  "49 - Timimoun": 1500, "50 - Bordj Badji Mokhtar": 1500, "51 - Ouled Djellal": 1000,
+  "52 - Béni Abbès": 1200, "53 - In Salah": 1800, "54 - In Guezzam": 2000,
+  "55 - Touggourt": 1100, "56 - Djanet": 2200, "57 - El M'Ghair": 1100, "58 - El Meniaa": 1100
 };
 
 const WILAYAS = Object.keys(SHIPPING_PRICES);
@@ -49,4 +49,23 @@ const STORE_CONTACT = {
 
 function formatDA(amount) {
   return amount.toLocaleString("en-US") + " DA";
+}
+
+/* Sends a plain text message to your Telegram bot. Used by the order form
+   and the newsletter signup box. Throws if the bot isn't configured yet. */
+async function sendToTelegram(text) {
+  const { telegramBotToken, telegramChatId } = STORE_CONTACT;
+  if (!telegramBotToken || telegramBotToken.startsWith("PASTE_") ||
+      !telegramChatId || telegramChatId.startsWith("PASTE_")) {
+    throw new Error("Telegram bot is not configured yet — set telegramBotToken and telegramChatId in js/products.js");
+  }
+  const url = `https://api.telegram.org/bot${telegramBotToken}/sendMessage`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: telegramChatId, text })
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.description || "Telegram API error");
+  return data;
 }
