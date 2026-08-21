@@ -38,6 +38,16 @@
   }
 
   function renderForm() {
+    if (window.ttq) {
+      ttq.track('ViewContent', {
+        content_id: product.id,
+        content_type: 'product',
+        content_name: product.name,
+        value: product.price,
+        currency: 'DZD'
+      });
+    }
+
     root.innerHTML = `
       <div class="product-grid">
         <div class="order-col">
@@ -151,7 +161,17 @@
       submitBtn.textContent = "Sending order…";
 
       try {
-        await sendOrderToTelegram(message);
+        await sendToTelegram(message);
+        if (window.ttq) {
+          ttq.track('CompletePayment', {
+            content_id: product.id,
+            content_type: 'product',
+            content_name: product.name,
+            quantity: 1,
+            value: total,
+            currency: 'DZD'
+          });
+        }
         renderSuccess(name);
       } catch (err) {
         submitBtn.disabled = false;
@@ -162,23 +182,6 @@
         console.error(err);
       }
     });
-  }
-
-  async function sendOrderToTelegram(text) {
-    const { telegramBotToken, telegramChatId } = STORE_CONTACT;
-    if (!telegramBotToken || telegramBotToken.startsWith("PASTE_") ||
-        !telegramChatId || telegramChatId.startsWith("PASTE_")) {
-      throw new Error("Telegram bot is not configured yet — set telegramBotToken and telegramChatId in js/products.js");
-    }
-    const url = `https://api.telegram.org/bot${telegramBotToken}/sendMessage`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: telegramChatId, text })
-    });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.description || "Telegram API error");
-    return data;
   }
 
   function renderSuccess(name) {
